@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public Tumblr data with Python or curl. You can read the posts under a tag, a blog's profile, and the blog's posts. You need one EveryInfra API key. You do not need a Tumblr account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 3 capabilities cost $1.39 to $12.79 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Tumblr API has 4 capabilities, all listed on the platform page: <https://everyinfra.com/en/tumblr-api?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+This repo reads public Tumblr data with Python or curl. You can read the posts under a tag, a blog's profile, and the blog's posts. You need one EveryInfra API key. You do not need a Tumblr account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 3 capabilities cost $1.39 to $12.79 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Tumblr API has 4 capabilities, all listed on the platform page: <https://everyinfra.com/en/tumblr-api?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -20,7 +20,7 @@ python main.py posts "<blog name>" --out posts.csv
 
 - For `blog` and `posts`, pass a blog name or name.tumblr.com, the `author_username` from a `tag` result; not a full https:// link.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -58,7 +58,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=en_mcp>
 
 ### Price
 
@@ -71,8 +71,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 - Billing is per call, about $0.0014 to $0.013 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
 - `tag` is billed by the rows you ask for: every 20 rows count as one call, and blocks that come back with no rows are not charged.
 - `user_posts` is billed by the rows you ask for: every 20 rows count as one call, and blocks that come back with no rows are not charged.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
-- Prices for the 1 other Tumblr capability are on the platform page: <https://everyinfra.com/en/tumblr-api?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=en_pricing>
+- Prices for the 1 other Tumblr capability are on the platform page: <https://everyinfra.com/en/tumblr-api?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -94,7 +94,7 @@ These are the fields that the 3 capabilities returned in our test. Each meaning 
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 | `tags` | Array of tags. |
 
-All parameters and fields: <https://everyinfra.com/en/tumblr-api/tag?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+All parameters and fields: <https://everyinfra.com/en/tumblr-api/tag?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=en_fields_tag>
 
 #### `profile` (profile or object details)
 
@@ -109,7 +109,7 @@ All parameters and fields: <https://everyinfra.com/en/tumblr-api/tag?utm_source=
 
 In this test `display_name` was empty. Not every record has a value for it.
 
-All parameters and fields: <https://everyinfra.com/en/tumblr-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+All parameters and fields: <https://everyinfra.com/en/tumblr-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=en_fields_profile>
 
 #### `user_posts` (user content)
 
@@ -129,7 +129,7 @@ All parameters and fields: <https://everyinfra.com/en/tumblr-api/profile?utm_sou
 
 In this test `author_name` was empty. Not every record has a value for it.
 
-All parameters and fields: <https://everyinfra.com/en/tumblr-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+All parameters and fields: <https://everyinfra.com/en/tumblr-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=en_fields_user_posts>
 
 ### FAQ
 
@@ -139,11 +139,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+Billing is per call, from $1.39 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=en_faq>
 
 **Can I connect the Tumblr API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=en_faq>.
 
 **What legal points apply when I use Tumblr data?**
 
@@ -158,7 +158,7 @@ The EveryInfra Tumblr API has 4 capabilities:
 - user content
 - profile or object details
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/tumblr-api?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/tumblr-api?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=en_faq>
 
 ### Tested
 
@@ -172,7 +172,7 @@ Before release, we ran the 3 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 Tumblr 公开数据：读标签下的帖子、博客资料和博客的帖子。只需一把 EveryInfra API Key，不用 Tumblr 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 3 个能力每千次 $1.39 到 $12.79，失败和空结果不收费。Tumblr 共 4 个能力：<https://everyinfra.com/tumblr-api?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+本仓库用 Python 或 curl 读 Tumblr 公开数据：读标签下的帖子、博客资料和博客的帖子。只需一把 EveryInfra API Key，不用 Tumblr 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 3 个能力每千次 $1.39 到 $12.79，失败和空结果不收费。Tumblr 共 4 个能力：<https://everyinfra.com/tumblr-api?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -188,7 +188,7 @@ python main.py posts "<博客短名>" --out posts.csv
 
 - `blog` 和 `posts` 传博客短名或 name.tumblr.com，用 `tag` 结果里的 `author_username`；不传带 https:// 的完整链接。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -226,7 +226,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -239,8 +239,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 - 按调用次数计费，每次约 $0.0014 到 $0.013；失败、空结果、参数错误和鉴权失败都不收费。
 - `tag` 按要的条数计费，每 20 条算一次调用，没返回数据的部分不收费。
 - `user_posts` 按要的条数计费，每 20 条算一次调用，没返回数据的部分不收费。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
-- Tumblr 其他 1 个能力的单价见平台页 <https://everyinfra.com/tumblr-api?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=zh_pricing>
+- Tumblr 其他 1 个能力的单价见平台页 <https://everyinfra.com/tumblr-api?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -262,7 +262,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 | `tags` | 标签数组。 |
 
-完整参数和字段：<https://everyinfra.com/tumblr-api/tag?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+完整参数和字段：<https://everyinfra.com/tumblr-api/tag?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=zh_fields_tag>
 
 #### `profile`（主页或对象详情）
 
@@ -277,7 +277,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 这次实测里 `display_name` 是空的，不是每条记录都有。
 
-完整参数和字段：<https://everyinfra.com/tumblr-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+完整参数和字段：<https://everyinfra.com/tumblr-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=zh_fields_profile>
 
 #### `user_posts`（用户内容）
 
@@ -297,7 +297,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 这次实测里 `author_name` 是空的，不是每条记录都有。
 
-完整参数和字段：<https://everyinfra.com/tumblr-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+完整参数和字段：<https://everyinfra.com/tumblr-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=zh_fields_user_posts>
 
 ### 常见问题
 
@@ -307,11 +307,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+按调用次数计费，每千次 $1.39 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=zh_faq>
 
 **能把 Tumblr 接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=zh_faq>。
 
 **用 Tumblr 数据要注意哪些合规问题？**
 
@@ -319,7 +319,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到 Tumblr 的哪些数据？**
 
-Tumblr 有 4 个能力：关键词搜索、标签内容、用户内容、主页或对象详情。每个能力的参数和返回字段见平台页 <https://everyinfra.com/tumblr-api?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api>
+Tumblr 有 4 个能力：关键词搜索、标签内容、用户内容、主页或对象详情。每个能力的参数和返回字段见平台页 <https://everyinfra.com/tumblr-api?utm_source=github&utm_medium=example_repo&utm_campaign=tumblr-api&utm_content=zh_faq>
 
 ### 实测记录
 
